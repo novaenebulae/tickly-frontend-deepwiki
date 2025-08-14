@@ -1,0 +1,140 @@
+// Custom Theming for Angular Material (Version 19+)
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+
+@use 'theme';
+
+// ✅ Suppression du thème redondant - déjà défini dans _theme.scss
+
+// Styles pour le panneau déroulant du sélecteur de rôle dans la dialogue
+.role-select-panel {
+  max-height: 350px !important; // Donner plus de place verticalement si besoin
+
+  .mat-mdc-select-panel {
+    overflow-y: auto;
+  }
+
+  // Optionnel: Augmenter légèrement la largeur si les noms de rôle sont très longs
+  // min-width: 250px !important;
+
+  .mat-mdc-option {
+    white-space: nowrap; // Empêche le retour à la ligne du texte de l'option
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;}
+
+mat-snack-bar-container {
+  &.valid .mat-mdc-snackbar-surface {
+    background-color: green;
+  }
+
+  &.error .mat-mdc-snackbar-surface {
+    background-color:crimson;
+  }
+
+  &.warning .mat-mdc-snackbar-surface {
+    background-color: orange;
+  }
+
+  &.info .mat-mdc-snackbar-surface {
+    background-color: gray;
+  }
+}
+
+/* === Z-INDEX HIERARCHY === */
+:root {
+  --z-navbar: 1000;
+  --z-dropdown: 1040;
+  --z-modal-backdrop: 1999;
+  --z-modal: 2000;
+  --z-tooltip: 2100;
+}
+
+/* === NAVBAR Z-INDEX === */
+.navbar {
+  z-index: var(--z-navbar) !important;
+}
+
+/* === STYLES SPÉCIFIQUES POUR LE DIALOGUE FRIENDS SEULEMENT === */
+.friends-dialog-backdrop {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(2px);
+}
+
+.friends-dialog-panel .mat-mdc-dialog-container {
+  z-index: var(--z-modal) !important;
+  box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2),
+  0 24px 38px 3px rgba(0,0,0,0.14),
+  0 9px 46px 8px rgba(0,0,0,0.12) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* === STYLES SPÉCIFIQUES POUR LE DIALOGUE PROFILE SEULEMENT === */
+.profile-dialog-backdrop {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(2px);
+}
+
+.profile-dialog-panel .mat-mdc-dialog-container {
+  z-index: var(--z-modal) !important;
+  box-shadow: 0 11px 15px -7px rgba(0,0,0,0.2),
+  0 24px 38px 3px rgba(0,0,0,0.14),
+  0 9px 46px 8px rgba(0,0,0,0.12) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* === PRÉSERVATION DES DROPDOWNS NAVBAR === */
+.mat-mdc-menu-panel {
+  z-index: var(--z-dropdown) !important;
+}
+
+/* === SCROLL BARS PERSONNALISÉES === */
+.mat-mdc-dialog-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.2) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0,0,0,0.3);
+  }
+}
+
+.mat-mdc-icon-button {
+  display: flex !important;
+}
+
+mat-icon {
+  overflow: visible !important;
+}
+
+/* === DISABLED FORM FIELDS === */
+.mdc-text-field--disabled .mdc-text-field__input,
+.mat-mdc-form-field-disabled .mat-mdc-input-element,
+.mat-mdc-select-disabled .mat-mdc-select-value,
+.mat-mdc-form-field-disabled .mat-mdc-form-field-label {
+  color: rgba(0, 0, 0, 0.6) !important; /* Darker color for better visibility */
+}
+
+.mat-mdc-form-field-disabled .mdc-line-ripple::before {
+  border-bottom-color: rgba(0, 0, 0, 0.3) !important; /* Darker border color */
+}
+
+.mat-mdc-form-field-disabled {
+  opacity: 0.8; /* Increase overall opacity for better contrast */
+}

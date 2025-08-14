@@ -1,0 +1,19 @@
+.section-title {
+  font-size: 24px; // Heading 2 size
+  font-weight: 600; // SemiBold
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+  letter-spacing: 0px; // From design guidelines
+
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: var(--border-radius-small);
+  }
+}

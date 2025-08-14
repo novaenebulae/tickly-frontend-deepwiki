@@ -1,0 +1,729 @@
+// --- Variables de Couleurs et Thème utilisant les variables globales ---
+$primary-color: var(--primary);
+$primary-color-light: var(--primary-light);
+$primary-color-dark: var(--primary-dark);
+
+$accent-color: var(--accent);
+$accent-color-dark: var(--accent-dark);
+
+$warn-color: var(--error);
+
+$card-background-color: var(--surface);
+$text-color-primary: var(--text-primary);
+$text-color-secondary: var(--text-secondary);
+$border-color: var(--border);
+$border-radius-base: var(--border-radius-medium);
+
+// --- Styles Globaux du Composant ---
+:host {
+  display: block;
+  font-family: var(--font-family-base);
+}
+
+.event-details-panel {
+  padding-bottom: var(--spacing-xl);
+}
+
+// --- En-tête de Page (Titre, Sous-titre, Boutons) ---
+.page-title-card {
+  background-color: $card-background-color;
+  border-radius: $border-radius-base;
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .event-title {
+    color: $primary-color;
+    font-weight: 500;
+  }
+
+  .event-subtitle {
+    color: $text-color-secondary;
+    font-weight: 300;
+  }
+
+  .action-buttons-header button {
+    min-width: 120px;
+    border-radius: $border-radius-base;
+    transition: var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// --- Titres de Section H2 ---
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: $primary-color-dark;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: var(--border-width) solid $primary-color-light;
+  display: inline-block;
+  transition: var(--transition-fast);
+}
+
+// --- Cartes d'Information (Panoramique) ---
+.event-banner-card {
+  overflow: hidden;
+  border-radius: $border-radius-base;
+  box-shadow: var(--shadow-sm);
+  padding: 0; // Assure qu'il n'y a pas de padding interne qui empêcherait l'image de couvrir
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .event-banner-image {
+    width: 100%;
+    height: 100%; // L'image prendra toute la hauteur de la carte disponible
+    object-fit: cover; // L'image couvre l'espace en conservant son ratio, peut être rognée
+    display: block; // Enlève l'espace en bas de l'image si elle est inline
+    transition: var(--transition-medium);
+  }
+}
+
+.info-card {
+  border-radius: $border-radius-base;
+  background-color: $card-background-color;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-section-title {
+    color: $primary-color-dark;
+    margin-bottom: var(--spacing-md);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .info-card-content {
+    flex-grow: 1;
+    padding: var(--spacing-md);
+  }
+
+  mat-list-item {
+    color: $text-color-primary;
+    .mat-icon {
+      color: $primary-color;
+    }
+  }
+
+  .event-description {
+    color: $text-color-secondary;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-md);
+    strong {
+      color: $text-color-primary;
+    }
+  }
+
+  mat-card-actions button {
+    border-radius: $border-radius-base;
+    transition: var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// --- Cartes KPI ---
+.kpi-card {
+  border-left: 5px solid $primary-color;
+  border-radius: $border-radius-base;
+  transition: var(--transition-medium);
+  background: var(--background);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-md);
+  border: var(--border-width) solid $border-color;
+  border-left-width: 5px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  // Alternance de couleur pour la bordure et la valeur/fond
+  &:nth-child(2n) {
+    border-left-color: $accent-color;
+    background: linear-gradient(135deg, rgba(var(--accent), 0.15), rgba(var(--surface), 0.7));
+    .kpi-value {
+      color: $accent-color-dark;
+    }
+    .kpi-icon {
+      color: $accent-color !important;
+    }
+  }
+
+  .kpi-card-header {
+    padding-bottom: var(--spacing-xs);
+  }
+
+  .kpi-icon {
+    font-size: 2.5rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .kpi-title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $text-color-secondary;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .kpi-value {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: $primary-color-dark;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.1;
+  }
+
+  mat-progress-bar {
+    height: 6px;
+    border-radius: var(--border-radius-small);
+    margin-bottom: var(--spacing-xs);
+  }
+}
+
+// --- Cartes de Graphique ---
+.chart-card {
+  border-radius: $border-radius-base;
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  background-color: $card-background-color;
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  mat-card-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: $primary-color-dark;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  mat-card-subtitle {
+    color: $text-color-secondary;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .chart-container {
+    height: 300px;
+    border-radius: var(--border-radius-small);
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .large-chart-container {
+    height: 350px;
+  }
+
+  // Fallback for placeholder if chart fails to load
+  .chart-placeholder {
+    height: 300px;
+    border-radius: var(--border-radius-small);
+    background-color: var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    p {
+      font-style: italic;
+      color: $text-color-secondary;
+    }
+  }
+
+  .large-chart-placeholder {
+    height: 350px;
+  }
+}
+
+
+// --- Section Liste des Participants ---
+.participants-card {
+  border-radius: $border-radius-base;
+  box-shadow: var(--shadow-sm);
+  background-color: $card-background-color;
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.filter-container {
+  min-width: 250px;
+  padding: var(--spacing-sm);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--border-radius-small);
+}
+
+.participants-table {
+  width: 100%;
+
+  .participants-table-th, .participants-table-td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    vertical-align: middle;
+    border-bottom: var(--border-width) solid $border-color;
+    text-align: center;
+    margin: 0 auto;
+    transition: var(--transition-fast);
+  }
+
+  .participants-table-th {
+    font-weight: 500;
+    color: $primary-color-dark;
+    background-color: var(--background);
+    white-space: nowrap;
+  }
+
+  .participants-table-row:hover {
+    background-color: rgba(var(--primary-light), 0.1);
+  }
+
+  // Ciblage spécifique des colonnes pour la largeur
+  .mat-column-orderId { width: fit-content }
+  .mat-column-name { width: fit-content } // Permet au nom de s'étendre
+  .mat-column-email { width: fit-content } // Permet à l'email de s'étendre
+  .mat-column-reservationDate { width: fit-content }
+  .mat-column-ticketCount { width: fit-content }
+
+  // Colonnes avec largeur basée sur le contenu (badge)
+  .mat-column-reservationStatus,
+  .mat-column-scanStatus {
+    width: auto;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .mat-column-ticketDetails {
+    min-width: 250px;
+
+    .ticket-details-button {
+      text-transform: none;
+      font-weight: normal;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--border-radius-small);
+      line-height: 1.2;
+      width: 100%;
+      transition: var(--transition-fast);
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      mat-icon {
+        vertical-align: middle;
+      }
+    }
+  }
+
+  .mat-sort-header-arrow {
+    opacity: 0.5;
+  }
+
+  .mat-column-actions {
+    width: 130px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .no-data-row td {
+    font-style: italic;
+    color: $text-color-secondary;
+    padding: var(--spacing-md);
+  }
+}
+
+// Dropdown du menu pour les détails des billets
+.ticket-details-dropdown.mat-mdc-menu-panel {
+  min-width: fit-content;
+  padding: var(--spacing-xs) 0 !important;
+  border-radius: var(--border-radius-small);
+  box-shadow: var(--shadow-md);
+
+  .ticket-detail-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    line-height: 1.5;
+    display: block;
+    border-bottom: var(--border-width) solid $border-color;
+    transition: var(--transition-fast);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: rgba(var(--primary-light), 0.1);
+    }
+  }
+}
+
+// --- Badges de Statut ---
+.badge {
+  padding: 0.35em 0.65em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: var(--border-radius-small);
+  text-transform: capitalize;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+// Couleurs spécifiques pour les badges utilisant les variables de thème
+// Statut de l'événement
+.bg-info.text-dark {
+  background-color: rgba(var(--info), 0.2);
+  color: var(--info) !important;
+}
+.bg-success.text-white {
+  background-color: var(--success);
+  color: white !important;
+}
+.bg-warning.text-dark {
+  background-color: var(--warning);
+  color: #383000 !important;
+}
+.custom-blue-bg.text-white {
+  background-color: $primary-color;
+  color: var(--text-on-primary) !important;
+}
+.bg-dark.text-white {
+  background-color: var(--text-primary);
+  color: white !important;
+}
+.bg-danger.text-white {
+  background-color: var(--error);
+  color: white !important;
+}
+.bg-light.text-dark.border {
+  background-color: var(--background);
+  color: var(--text-primary) !important;
+  border: var(--border-width) solid var(--border);
+}
+
+// Statut de Réservation/Scan
+.badge-light-grey {
+  background-color: var(--background);
+  color: var(--text-secondary);
+}
+.badge-success-light {
+  background-color: rgba(var(--success), 0.2);
+  color: var(--success);
+}
+.badge-warning-light {
+  background-color: rgba(var(--warning), 0.2);
+  color: #7a5c00;
+}
+.badge-info-light {
+  background-color: rgba(var(--info), 0.15);
+  color: var(--info);
+}
+.badge-danger-light {
+  background-color: rgba(var(--error), 0.15);
+  color: var(--error);
+}
+
+// --- Section Outils de Communication ---
+.communication-card {
+  border-radius: $border-radius-base;
+  box-shadow: var(--shadow-sm);
+  background-color: $card-background-color;
+  transition: var(--transition-medium);
+  border: var(--border-width) solid $border-color;
+  padding: var(--spacing-md);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  h4 {
+    font-weight: 500;
+    color: $primary-color-dark;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  button {
+    border-radius: var(--border-radius-medium);
+    transition: var(--transition-fast);
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+// --- Spinner de chargement ---
+.mat-spinner {
+  margin: 0 auto;
+}
+
+// --- Responsive Styles ---
+@media (max-width: 992px) {
+  .page-title-card {
+    .event-title {
+      font-size: 2rem;
+    }
+
+    .event-subtitle {
+      font-size: 1.1rem;
+    }
+
+    .action-buttons-header button {
+      min-width: 100px;
+    }
+  }
+
+  .kpi-card {
+    .kpi-icon {
+      font-size: 2rem;
+      height: 2rem;
+      width: 2rem;
+    }
+
+    .kpi-value {
+      font-size: 1.8rem;
+    }
+  }
+
+  .chart-container, .chart-placeholder {
+    height: 250px;
+  }
+
+  .large-chart-container, .large-chart-placeholder {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .event-details-panel {
+    padding-bottom: var(--spacing-md);
+  }
+
+  .page-title-card {
+    margin-bottom: var(--spacing-md);
+
+    .event-title {
+      font-size: 1.75rem;
+    }
+
+    .event-subtitle {
+      font-size: 1rem;
+    }
+
+    .action-buttons-header button {
+      min-width: 90px;
+      font-size: 0.9rem;
+    }
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .info-card {
+    .card-section-title {
+      font-size: 1.1rem;
+    }
+
+    .event-description {
+      font-size: 0.95rem;
+    }
+  }
+
+  .kpi-card {
+    padding: var(--spacing-sm);
+
+    .kpi-icon {
+      font-size: 1.8rem;
+      height: 1.8rem;
+      width: 1.8rem;
+    }
+
+    .kpi-title {
+      font-size: 0.9rem;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+    }
+  }
+
+  .chart-container, .chart-placeholder {
+    height: 200px;
+  }
+
+  .large-chart-container, .large-chart-placeholder {
+    height: 250px;
+  }
+
+  .participants-table {
+    .participants-table-th, .participants-table-td {
+      padding: var(--spacing-xs) var(--spacing-sm);
+      font-size: 0.9rem;
+    }
+
+    .mat-column-ticketDetails {
+      min-width: 200px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .event-details-panel {
+    padding-bottom: var(--spacing-sm);
+  }
+
+  .page-title-card {
+    margin-bottom: var(--spacing-sm);
+
+    .event-title {
+      font-size: 1.5rem;
+    }
+
+    .event-subtitle {
+      font-size: 0.9rem;
+    }
+
+    .action-buttons-header button {
+      min-width: 80px;
+      font-size: 0.85rem;
+
+      mat-icon {
+        font-size: 18px;
+        height: 18px;
+        width: 18px;
+      }
+    }
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .event-banner-card {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .info-card {
+    .card-section-title {
+      font-size: 1rem;
+    }
+
+    .event-description {
+      font-size: 0.9rem;
+    }
+  }
+
+  .kpi-card {
+    padding: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+
+    .kpi-icon {
+      font-size: 1.5rem;
+      height: 1.5rem;
+      width: 1.5rem;
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+    }
+
+    .kpi-value {
+      font-size: 1.3rem;
+    }
+  }
+
+  .chart-container, .chart-placeholder {
+    height: 180px;
+  }
+
+  .large-chart-container, .large-chart-placeholder {
+    height: 220px;
+  }
+
+  .participants-table {
+    .participants-table-th, .participants-table-td {
+      padding: var(--spacing-xs) var(--spacing-xs);
+      font-size: 0.85rem;
+    }
+
+    .mat-column-ticketDetails {
+      min-width: 150px;
+    }
+
+    .ticket-details-button {
+      font-size: 0.85rem;
+    }
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.25em 0.5em;
+  }
+
+  .communication-card {
+    padding: var(--spacing-sm);
+
+    h4 {
+      font-size: 1rem;
+    }
+
+    button {
+      font-size: 0.85rem;
+    }
+  }
+}

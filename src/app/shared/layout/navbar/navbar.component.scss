@@ -1,0 +1,482 @@
+.navbar {
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  z-index: var(--z-index-sticky);
+  background-color: var(--primary-dark) !important;
+
+  //.container-fluid {
+  //  padding: var(--spacing-md) var(--spacing-md);
+  //}
+
+  // === BRAND ===
+  .navbar-brand {
+    font-size: 24px; // Heading 2 from design guidelines
+    font-weight: 600; // SemiBold
+    text-decoration: none;
+    transition: var(--transition-fast);
+
+    &:hover {
+      transform: scale(1.05);
+    }
+
+    .brand-logo {
+      height: 50px;
+      width: auto;
+    }
+  }
+
+  // === MOBILE TOGGLE ===
+  .navbar-toggler {
+    padding: var(--spacing-xs);
+    border: none !important;
+
+    &:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      font-size: 24px; // Heading 2 size
+      color: var(--text-on-primary);
+    }
+  }
+
+  // === NAVIGATION LINKS ===
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-radius: var(--border-radius-small);
+    transition: var(--transition-fast);
+    text-decoration: none;
+    font-weight: 500; // Medium weight for nav links
+    font-size: 16px; // Body Default from design guidelines
+    height: 100%;
+
+    .nav-icon {
+      font-size: 20px; // Heading 3 size
+      margin-right: var(--spacing-xs);
+    }
+
+    &:hover {
+      color: var(--text-on-primary) !important;
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    &.active {
+      color: var(--accent) !important;
+      //background-color: rgba(255, 170, 0, 0.15);
+      font-weight: 600; // SemiBold for active links
+    }
+  }
+
+  // === USER MENU ===
+  .user-menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-medium);
+    transition: var(--transition-fast);
+    max-width: 250px;
+    position: relative; // Pour le badge
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(90, 72, 245, 0.3);
+    }
+
+    // Touch-friendly tap state for mobile
+    @media (max-width: 768px) {
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+
+    .user-avatar-container {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-image,
+    .user-avatar-initials,
+    .user-avatar-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar-image {
+      object-fit: cover;
+      width: 40px;
+      height: 40px;
+      border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+    }
+
+    .user-avatar-initials,
+    .user-avatar-fallback {
+      background: var(--primary-gradient);
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 14px; // Button text size
+      letter-spacing: 0.25px; // From design guidelines
+      border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+    }
+
+    .user-info {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+
+      .user-name {
+        font-weight: 500; // Medium weight
+        font-size: 14px; // Button text size
+        letter-spacing: 0.25px; // From design guidelines
+        color: var(--text-on-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .user-email {
+        font-size: 12px; // Label size
+        letter-spacing: 0.5px; // From design guidelines
+        color: rgba(255, 255, 255, 0.7);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    .dropdown-arrow {
+      flex-shrink: 0;
+      font-size: 20px; // Heading 3 size
+      color: rgba(255, 255, 255, 0.7);
+      transition: var(--transition-fast);
+    }
+  }
+
+  // === AUTH BUTTONS ===
+  .btn-outline-light,
+  .btn-light {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-medium);
+    transition: var(--transition-fast);
+    text-decoration: none;
+    font-size: 14px; // Button text size
+    font-weight: 500; // Medium weight for buttons
+    letter-spacing: 0.25px; // From design guidelines
+
+    .auth-icon {
+      font-size: 18px; // Slightly larger than text
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    // Touch-friendly tap state for mobile
+    @media (max-width: 768px) {
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+
+  .btn-outline-light {
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  .btn-light {
+    background-color: var(--surface);
+    color: var(--primary) !important;
+
+    &:hover {
+      background-color: var(--background);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+}
+
+// === USER DROPDOWN MENU ===
+::ng-deep .user-dropdown-menu {
+  min-width: 250px;
+  border: none;
+  box-shadow: var(--shadow-lg);
+  //padding: var(--spacing-sm) 0;
+  margin-top: var(--spacing-xs);
+  overflow-x: hidden !important;
+  border-radius: var(--border-radius-medium);
+
+  .cdk-overlay-pane {
+    border-radius: var(--border-radius-medium);
+  }
+
+  .mat-mdc-menu-panel {
+    min-width: 0;
+    max-width: 500px !important;
+  }
+
+  .user-menu-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
+    margin: calc(-1 * var(--spacing-sm)) 0 var(--spacing-sm) 0;
+    //border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+
+    .user-menu-avatar-image,
+    .user-menu-avatar-initials {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-menu-avatar-image {
+      object-fit: cover;
+      border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+    }
+
+    .user-menu-avatar-initials {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--text-on-primary);
+      font-weight: 600; // SemiBold
+      font-size: 18px; // Body Large
+      border: var(--border-width) solid rgba(255, 255, 255, 0.3);
+    }
+
+    .user-menu-info {
+      flex: 1;
+      min-width: 0;
+
+      .user-menu-name {
+        font-weight: 600; // SemiBold
+        font-size: 16px; // Body Default
+        margin-bottom: var(--spacing-xs);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .user-menu-email {
+        font-size: 14px; // Body Small
+        letter-spacing: 0.1px; // From design guidelines
+        opacity: 0.8;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .mat-mdc-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: var(--transition-fast);
+    font-size: 14px; // Body Small
+    letter-spacing: 0.1px; // From design guidelines
+
+    mat-icon {
+      font-size: 20px; // Heading 3 size
+      width: 20px;
+      height: 20px;
+    }
+
+    .notification-text {
+      margin-left: auto;
+      font-size: 12px; // Label size
+      letter-spacing: 0.5px; // From design guidelines
+      color: var(--primary);
+      font-weight: 500; // Medium weight
+    }
+
+    &:hover {
+      background-color: rgba(90, 72, 245, 0.05);
+      transform: translateX(2px);
+    }
+
+    // Touch-friendly tap state for mobile
+    @media (max-width: 768px) {
+      padding: var(--spacing-md); // Larger touch target
+
+      &:active {
+        background-color: rgba(90, 72, 245, 0.1);
+      }
+    }
+
+    &.logout-item {
+      color: var(--error);
+
+      &:hover {
+        background-color: rgba(220, 53, 69, 0.05);
+        color: var(--error);
+      }
+    }
+  }
+
+  .mat-divider {
+    margin: var(--spacing-sm) 0;
+  }
+}
+
+// === RESPONSIVE ===
+
+@media (max-width: 1100px) {
+  .navbar {
+    .nav-link {
+      padding: 0;
+      margin: 0 var(--spacing-sm);
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar {
+    .navbar-brand {
+      order: 1;
+    }
+
+    // Mobile user menu (outside collapse)
+    .mobile-user-menu {
+      margin-left: auto;
+      margin-right: var(--spacing-md);
+      order: 2;
+    }
+
+    .nav-item:has(.user-menu-trigger) {
+      margin-bottom: 0;
+    }
+
+    .navbar-toggler {
+      order: 3;
+      margin-bottom: 0;
+    }
+
+    .navbar-collapse {
+      order: 4;
+    }
+
+    .user-menu-trigger {
+      max-width: none;
+      padding: var(--spacing-xs);
+
+      .user-info {
+        display: none;
+      }
+
+      .dropdown-arrow {
+        display: none;
+      }
+    }
+
+    .navbar-nav {
+      margin: var(--spacing-lg) 0;
+      width: 100%;
+    }
+
+    .nav-link {
+      padding: var(--spacing-md) 0;
+
+      .nav-text {
+        margin-left: var(--spacing-xs);
+        font-size: 18px;
+      }
+    }
+
+    // Mobile auth buttons at the bottom of navigation
+    .mobile-auth-buttons {
+      margin-top: var(--spacing-sm);
+      padding-top: var(--spacing-lg);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+      .mobile-auth-container {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+      }
+
+      .btn {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding-top: 0;
+    padding-bottom: 0;
+
+    .container-fluid {
+      padding: var(--spacing-sm);
+    }
+
+    .user-menu-trigger {
+      padding: var(--spacing-sm);
+    }
+
+    .brand-text {
+      display: none;
+    }
+
+    // Full-width buttons on small mobile
+    .btn-outline-light,
+    .btn-light {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// === ANIMATIONS ===
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// === BADGE CUSTOMIZATION ===
+::ng-deep .mat-badge-small {
+  .mat-badge-content {
+    background-color: var(--accent);
+    color: var(--text-on-accent);
+    font-size: 12px !important; // Label size
+    font-weight: 600; // SemiBold
+    border: var(--border-width) solid white;
+    min-width: 18px !important;
+    height: 18px;
+    line-height: 15px !important;
+    translate: -5px 5px !important;
+  }
+}

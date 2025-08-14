@@ -1,0 +1,19 @@
+.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #cbe0ff 0%, #b7d5ff 100%);
+
+
+
+
+  .main-content {
+    flex: 1;
+    //min-height: calc(100vh - 76px - 80px); // 100vh - navbar - footer
+
+    //@media (max-width: 768px) {
+    //  //margin-top: 70px; // Ajustement pour mobile
+    //  min-height: calc(100vh - 70px - 80px);
+    //}
+  }
+}

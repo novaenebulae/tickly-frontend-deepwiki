@@ -1,0 +1,224 @@
+// Variable pour le chemin de la texture
+$page-header-texture-path: url('../../../../../../public/textures/header-texture.svg');
+
+// En-tête de la page
+.header-section {
+  background: var(--primary-gradient);
+  color: var(--text-on-primary);
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+
+  .header-texture-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: $page-header-texture-path;
+    background-repeat: repeat;
+    background-size: 100px;
+    scale: 3;
+    //opacity: 0.05;
+    z-index: 0;
+  }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+
+      .title-section {
+        animation: fadeInUp 0.8s ease-out;
+
+        .main-title {
+          font-size: 32px; // Heading 1 from design guidelines
+          font-weight: 700; // Bold
+          margin-bottom: var(--spacing-md);
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          letter-spacing: -0.25px; // From design guidelines
+
+          @media (max-width: 768px) {
+            font-size: 28px; // Mobile heading 1 size
+          }
+        }
+
+        .subtitle {
+          font-size: 18px; // Body Large from design guidelines
+          font-weight: 400; // Regular
+          margin-bottom: 0;
+          max-width: 800px;
+          margin: 0 auto;
+
+          @media (max-width: 768px) {
+            font-size: 17px; // Mobile body large size
+          }
+        }
+      }
+    }
+  }
+
+    .page-title {
+    font-size: 32px; // Heading 1 from design guidelines
+    font-weight: 700; // Bold
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+    position: relative;
+    letter-spacing: -0.25px; // From design guidelines
+
+    &:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.5rem;
+      width: 6rem;
+      height: 4px;
+      background: var(--primary-gradient);
+      border-radius: var(--border-radius-small);
+    }
+  }
+
+// Styles de page
+.structures-page {
+  margin: 0 auto;
+  padding: var(--spacing-lg) 0;
+  width: 90vw;
+}
+
+
+// Pas de résultats
+.no-results {
+  text-align: center;
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  background: var(--surface);
+  border-radius: var(--border-radius-medium);
+  box-shadow: var(--shadow-sm);
+
+  i {
+    font-size: 48px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.9; // Better contrast
+  }
+
+  h3 {
+    font-size: 24px; // Heading 2 from design guidelines
+    font-weight: 600; // SemiBold
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+    letter-spacing: 0px; // From design guidelines
+  }
+
+  p {
+    font-size: 16px; // Body Default from design guidelines
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.structures-container {
+  .content-wrapper {
+    position: relative;
+    // On donne une hauteur minimale pour éviter que le paginator ne "saute" pendant le chargement initial.
+    // 380px correspond environ à la hauteur d'une rangée de cartes. Ajustez si besoin.
+    min-height: 380px;
+  }
+
+  .content-layer {
+    // Superpose les deux couches
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    // Définit la transition sur l'opacité
+    transition: opacity 0.4s ease-in-out;
+
+    // Par défaut, la couche est invisible
+    opacity: 0;
+    pointer-events: none; // Empêche les clics sur la couche cachée
+  }
+
+  .content-layer.visible {
+    // La rend visible et statique (pour la superposition z-index)
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // Assure que la couche squelette est toujours positionnée de manière absolue
+  // pour permettre à la couche de contenu réel de définir la hauteur du conteneur une fois visible.
+  .skeleton-layer {
+    position: absolute;
+  }
+
+  // La couche de contenu réel devient statique lorsqu'elle est visible,
+  // ce qui permet au `content-wrapper` de s'adapter à sa hauteur.
+  .real-content-layer.visible {
+    position: static;
+  }
+}
+
+// Pagination
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+
+  ::ng-deep {
+    .mat-mdc-paginator {
+      background-color: transparent;
+
+      .mat-mdc-paginator-container {
+        justify-content: center;
+      }
+
+      .mat-mdc-paginator-range-actions {
+        button {
+          color: var(--primary);
+
+          &:disabled {
+            color: var(--text-secondary);
+            opacity: 0.5;
+          }
+
+          &:not(:disabled):hover {
+            background-color: rgba(90, 72, 245, 0.05); // var(--primary) with 5% opacity
+          }
+        }
+      }
+
+      .mat-mdc-paginator-range-label {
+        margin: 0 var(--spacing-md);
+        font-size: 14px; // Body Small from design guidelines
+        letter-spacing: 0.1px; // From design guidelines
+        color: var(--text-secondary);
+        order: 2;
+      }
+
+      .mat-mdc-paginator-page-size {
+        margin: 0;
+        order: 4;
+      }
+
+      .mat-mdc-paginator-page-size-select {
+        //margin: 0 var(--spacing-md) 0 0;
+        width: 70px;
+      }
+
+      .mat-mdc-paginator-navigation-next {
+        order: 3;
+      }
+
+      .mat-mdc-paginator-navigation-previous {
+        order: 1;
+      }
+    }
+  }
+}
+

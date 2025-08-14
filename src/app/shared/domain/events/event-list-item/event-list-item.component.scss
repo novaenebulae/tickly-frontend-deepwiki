@@ -1,0 +1,314 @@
+// Using theme variables instead of local variables
+
+// Styles de base pour l'élément de liste d'événements
+.event-list-item {
+  display: flex;
+  position: relative;
+  background-color: var(--surface);
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-medium);
+  margin-bottom: var(--spacing-lg);
+  border: var(--border-width) solid var(--border);
+  height: 220px; // Hauteur fixe pour toutes les cartes
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  // Mode placeholder (chargement)
+  &--placeholder {
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    height: 220px; // Même hauteur que les cartes normales
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(to right, var(--background) 8%, var(--surface) 18%, var(--background) 33%);
+    background-size: 800px 104px;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  // Zone de l'image
+  &__image-area {
+    position: relative;
+    flex: 0 0 300px; // Largeur fixe pour toutes les images
+    width: 300px;
+    height: 220px; // Hauteur fixe égale à celle de la carte
+    overflow: hidden;
+
+    @media (max-width: 992px) {
+      flex: 0 0 250px;
+      width: 250px;
+    }
+
+    @media (max-width: 768px) {
+      flex: 0 0 200px;
+      width: 200px;
+    }
+
+    @media (max-width: 576px) {
+      flex: 0 0 150px;
+      width: 150px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-medium);
+
+    .event-list-item:hover & {
+      transform: scale(1.05);
+    }
+  }
+
+  // Banner "À la une"
+  &__featured-banner {
+    position: absolute;
+    top: var(--spacing-md);
+    left: 0;
+    background-color: var(--accent);
+    color: var(--text-on-accent);
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xs);
+    border-radius: 0 var(--border-radius-large) var(--border-radius-large) 0;
+    font-size: 12px; // Label size
+    font-weight: 600; // SemiBold
+    letter-spacing: 0.5px; // From design guidelines
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    z-index: 2;
+
+    mat-icon {
+      font-size: 18px;
+      height: 18px;
+      width: 18px;
+      margin-right: var(--spacing-xs);
+    }
+  }
+
+  // Zone de contenu principal
+  &__content-area {
+    flex: 1;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    overflow: hidden; // Empêche le débordement du contenu
+
+    @media (max-width: 576px) {
+      padding: var(--spacing-md);
+    }
+  }
+
+  // En-tête
+  &__header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  &__header-top {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__category-container {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__category {
+    display: inline-block;
+    font-size: 12px; // Label size
+    font-weight: 500; // Medium
+    text-transform: uppercase;
+    letter-spacing: 0.5px; // From design guidelines
+    color: var(--primary);
+    margin-bottom: var(--spacing-xs);
+    background-color: rgba(90, 72, 245, 0.1); // var(--primary) with 10% opacity
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-small);
+    align-self: flex-start;
+  }
+
+  &__title {
+    font-size: 20px; // Heading 3 size
+    font-weight: 600; // SemiBold
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-sm);
+    line-height: 1.4;
+    letter-spacing: 0px; // From design guidelines
+    // Limiter à 2 lignes avec ellipsis
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    @media (max-width: 576px) {
+      font-size: 18px; // Slightly smaller heading for very small screens
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  // Métadonnées de l'événement
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    font-size: 14px; // Body Small size
+    color: var(--text-secondary);
+    letter-spacing: 0.1px; // From design guidelines
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+
+      mat-icon {
+        font-size: 16px;
+        height: 16px;
+        width: 16px;
+        margin-right: var(--spacing-xs);
+        color: var(--primary);
+      }
+    }
+  }
+
+
+  // Description de l'événement
+  &__description {
+    font-size: 14px; // Body Small size
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+    letter-spacing: 0.1px; // From design guidelines
+    // Limiter à 2 lignes avec ellipsis
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    @media (max-width: 576px) {
+      display: none; // Masquer sur les très petits écrans
+    }
+  }
+
+  // Zone des actions
+  &__action-area {
+    flex: 0 0 auto;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background);
+    padding: var(--spacing-md);
+
+    @media (max-width: 992px) {
+      width: 140px;
+    }
+
+    @media (max-width: 768px) {
+      display: none; // Masquer sur mobile
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 100%;
+  }
+
+  &__cta-button {
+    width: 100%;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) !important;
+    border-radius: var(--border-radius-medium) !important;
+    font-weight: 500 !important; // Medium
+    font-size: 14px !important; // Button size
+    letter-spacing: 0.25px !important; // From design guidelines
+    transition: var(--transition-fast);
+
+    mat-icon {
+      margin-right: var(--spacing-sm);
+    }
+
+    &--white {
+      background-color: var(--surface) !important;
+      color: var(--primary) !important;
+      border: var(--border-width) solid rgba(90, 72, 245, 0.2) !important; // var(--primary) with 20% opacity
+
+      &:hover {
+        background-color: rgba(90, 72, 245, 0.05) !important; // var(--primary) with 5% opacity
+        transform: translateY(-2px);
+      }
+    }
+
+    &--blue {
+      background: var(--primary-gradient) !important;
+      color: var(--text-on-primary) !important;
+
+      &:hover {
+        box-shadow: var(--shadow-md) !important;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// Animation de shimmer pour l'effet de chargement
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+// Ajustement pour la vue en liste dans le conteneur parent
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Media queries supplémentaires pour la responsivité
+@media (max-width: 576px) {
+  .event-list-item {
+    &__content-area {
+      min-height: unset;
+    }
+  }
+}
+
+// Adaptations pour les appareils très petits
+@media (max-width: 360px) {
+  .event-list-item {
+    height: 180px; // Réduire la hauteur sur très petits écrans
+
+    &__image-area {
+      flex: 0 0 120px;
+      width: 120px;
+      height: 180px;
+    }
+
+    &__meta {
+      gap: var(--spacing-xs);
+      font-size: 13px; // Mobile Body Small size
+    }
+
+    &__title {
+      font-size: 16px; // Body Default size
+      margin-bottom: var(--spacing-xs);
+    }
+  }
+}

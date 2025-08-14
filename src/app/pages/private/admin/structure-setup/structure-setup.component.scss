@@ -1,0 +1,122 @@
+.structure-setup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  background-color: var(--background);
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 1200px;
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.form-section {
+  padding: var(--spacing-xl);
+  background-color: var(--surface);
+}
+
+.info-section {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.form-title {
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.section-title {
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--spacing-xs);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-xl);
+}
+
+.save-btn {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  min-width: 150px;
+}
+
+.back-btn {
+  color: var(--text-secondary);
+}
+
+.step-indicator {
+  margin-bottom: var(--spacing-lg);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.title-content {
+  margin-bottom: var(--spacing-xl);
+}
+
+.title-content h2 {
+  margin-bottom: var(--spacing-md);
+  font-weight: 500;
+}
+
+.brand-logo {
+  text-align: center;
+  margin-top: auto;
+}
+
+.brand-logo img {
+  max-width: 120px;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .info-section {
+    order: -1;
+    padding: var(--spacing-md);
+  }
+
+  .form-section {
+    padding: var(--spacing-md);
+  }
+
+  .action-buttons {
+    flex-direction: column-reverse;
+    gap: var(--spacing-md);
+  }
+
+  .save-btn, .back-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,77 @@
+ <!-- src/app/pages/public/event-details-page/event-details-page.component.html -->
+
+<div class="event-details-page">
+  <!-- État de chargement -->
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner [diameter]="60"></mat-spinner>
+    <p class="loading-text">Chargement des détails de l'événement...</p>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div class="error-container" *ngIf="hasError && !isLoading">
+    <div class="error-message">
+      <mat-icon>error_outline</mat-icon>
+      <h2>Une erreur est survenue</h2>
+      <p>{{ errorMessage }}</p>
+      <button mat-raised-button color="primary" routerLink="/events">Retour aux événements</button>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <ng-container *ngIf="!isLoading && !hasError && event()">
+
+    <!-- Bannière immersive -->
+    <app-event-banner
+      [event]="event()!"
+      (bookEvent)="startBooking()">
+    </app-event-banner>
+
+    <div class="event-details-page-content">
+
+      <!-- Section de description -->
+      <section id="description" class="section description-section">
+        <app-event-description-section
+          [event]="event()">
+        </app-event-description-section>
+      </section>
+
+      <!-- Section d'informations principales -->
+      <section id="info" class="section info-section">
+        <app-event-info-section
+          [event]="event()!"
+          [structure]="structure()"
+          [isUserLoggedIn]="isUserLoggedIn"
+          (addToCalendar)="addToCalendar()"
+          (bookEvent)="startBooking()">
+        </app-event-info-section>
+      </section>
+
+      <!-- Section de galerie -->
+      <section id="gallery" class="section gallery-section" *ngIf="event()?.eventPhotoUrls?.length">
+          <app-photos-gallery
+            [galleryImages]="event()?.eventPhotoUrls || []"
+            [altText]="event()!.name">
+          </app-photos-gallery>
+      </section>
+
+      <!-- Section sociale -->
+      <section id="social" class="section social-section" *ngIf="isUserLoggedIn">
+        <app-event-social-section
+          [eventId]="event()?.id ?? 0">
+        </app-event-social-section>
+      </section>
+
+      <!-- Section des événements similaires -->
+      <section id="similar" class="section similar-section" *ngIf="similarEvents().length > 0">
+        <h2 class="section-title">Événements similaires</h2>
+        <app-events-carousel
+          [events]="similarEvents()"
+          [cardsPerPage]="cardsPerPage()"
+          [autoSlide]="true"
+          [slideInterval]="5000">
+        </app-events-carousel>
+      </section>
+    </div>
+
+  </ng-container>
+</div>

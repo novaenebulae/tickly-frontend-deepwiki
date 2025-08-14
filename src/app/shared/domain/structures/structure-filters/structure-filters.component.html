@@ -1,0 +1,86 @@
+<div class="filters-container">
+  <div class="filters-header">
+    <h3 class="filters-title">Filtrer les structures</h3>
+    <button class="reset-button" (click)="resetFilters()">
+      <mat-icon>refresh</mat-icon>
+      Réinitialiser les filtres
+    </button>
+  </div>
+
+  <div class="filters-body">
+    <!-- Ligne principale: recherche et tri sur la même ligne -->
+    <div class="main-filter-row">
+      <!-- Recherche -->
+      <div class="search-field">
+        <div class="input-with-icon">
+          <mat-icon>search</mat-icon>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Rechercher une structure..."
+            [value]="searchQuery()"
+            (input)="searchQuerySubject.next($any($event.target).value)"
+          >
+        </div>
+      </div>
+
+      <!-- Options de tri avec direction -->
+      <div class="sort-field">
+        <div class="sort-wrapper">
+          <!-- Bouton de direction de tri -->
+          <button class="sort-direction-button" (click)="toggleSortDirection()">
+            <mat-icon>{{ sortDirection() === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catégories (types) avec scroll vertical -->
+    <div class="category-section">
+      <div class="category-header">
+        <label class="filter-label">Catégories</label>
+        <button class="expand-categories-btn" (click)="toggleCategoriesExpand()" *ngIf="structureTypes().length >= MAX_VISIBLE_CATEGORIES">
+          <mat-icon>{{ isCategoriesExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          {{ isCategoriesExpanded() ? 'Réduire' : 'Voir tout' }}
+        </button>
+      </div>
+
+      <div class="type-chips-container" [class.expanded]="isCategoriesExpanded()">
+        <div class="type-chips">
+          <div
+            *ngFor="let type of structureTypes(); let i = index"
+            class="type-chip"
+            [class.active]="isTypeSelected(type.id)"
+            [class.hidden]="!isCategoriesExpanded() && i >= MAX_VISIBLE_CATEGORIES"
+            (click)="toggleTypeFilter(type.id)"
+          >
+            <mat-icon>{{ type.icon }}</mat-icon>
+            {{ type.name }}
+          </div>
+
+          <!-- Message si pas de types disponibles -->
+          <div *ngIf="!structureTypes() || structureTypes().length === 0" class="no-types-message">
+            Aucune catégorie disponible
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicateur des filtres actifs -->
+  <div class="active-filters" *ngIf="hasActiveFilters()">
+    <div class="active-filter-chips">
+      <div class="filter-chip" *ngIf="searchQuery()">
+        <span>Recherche: {{ searchQuery() }}</span>
+        <mat-icon (click)="clearSearch()">cancel</mat-icon>
+      </div>
+      <div class="filter-chip" *ngFor="let type of selectedTypes()">
+        <span>{{ getTypeName(type) }}</span>
+        <mat-icon (click)="toggleTypeFilter(type)">cancel</mat-icon>
+      </div>
+      <div class="filter-chip sort-chip">
+        <span>Tri: {{ getSortLabel() }} ({{ sortDirection() === 'asc' ? '↑' : '↓' }})</span>
+      </div>
+    </div>
+  </div>
+</div>

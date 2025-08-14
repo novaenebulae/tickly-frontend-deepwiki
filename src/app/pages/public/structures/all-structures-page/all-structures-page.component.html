@@ -1,0 +1,65 @@
+<!-- En-tête de la page -->
+<div class="header-section">
+  <div class="header-texture-bg"></div>
+  <div class="header-content">
+    <div class="title-section">
+      <h1 class="main-title">Découvrez les Structures</h1>
+      <p class="subtitle">Trouvez les structures et lieux culturels autour de vous !</p>
+    </div>
+  </div>
+</div>
+<div class="structures-page">
+  <!-- Filtres -->
+  <app-structure-filters
+    (filtersChanged)="onFiltersChanged($event)"
+    (sortChanged)="onSortChanged($event)"
+  ></app-structure-filters>
+
+  <div class="structures-container">
+
+    <div class="content-wrapper">
+      <div class="content-layer skeleton-layer" [class.visible]="isLoading()">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4" *ngFor="let i of [].constructor(pageSize())">
+            <app-structure-card-skeleton></app-structure-card-skeleton>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-layer real-content-layer" [class.visible]="!isLoading() && structures().length > 0">
+        <div class="row g-4" [@staggerInItems]="structures().length">
+          <div class="col-12 col-md-6 col-lg-4" *ngFor="let structure of structures()">
+            <app-structure-card
+              [structure]="structure"
+              [eventCount]="structure.eventCount || 0"
+              [showActions]="true"
+              [showFavoriteButton]="isUserLoggedIn()"
+              [isFavorite]="favoritesService.isFavorite(structure.id || 0)"
+              (viewDetails)="onViewStructureDetails($event)"
+              (bookEvent)="onBookEvent($event)"
+              (favorite)="onAddToFavorites($event)">
+            </app-structure-card>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-results" *ngIf="!isLoading() && structures().length === 0">
+      <i class="bi bi-search"></i>
+      <h3>Aucune structure ne correspond à votre recherche</h3>
+      <p>Essayez de modifier vos filtres ou effectuez une nouvelle recherche</p>
+    </div>
+
+
+    <div class="pagination-container">
+    <mat-paginator
+      *ngIf="!isLoading() && totalCount() > pageSize()"
+      [length]="totalCount()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[6, 12, 24, 48]"
+      (page)="onPageChange($event)"
+      aria-label="Sélectionnez une page">
+    </mat-paginator>
+    </div>
+  </div>
+</div>

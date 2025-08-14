@@ -1,0 +1,409 @@
+// Using global theme variables instead of local variables
+$primary-color: var(--primary);
+$secondary-color: var(--accent);
+$accent-color: var(--success);
+$today-highlight-bg: rgba(var(--warning), 0.2);
+$today-highlight-text: var(--warning);
+$hover-bg-color: rgba(var(--primary), 0.1);
+$cell-border-color: var(--border);
+$header-bg-color: var(--background);
+$header-text-color: var(--primary);
+$button-text-color: var(--text-on-primary);
+$container-bg-color: var(--surface);
+$text-color: var(--text-primary);
+$base-padding: var(--spacing-md);
+$border-radius: var(--border-radius-medium);
+
+// Style du conteneur principal du calendrier
+.calendar-container {
+  padding: $base-padding;
+  background-color: $container-bg-color;
+  border-radius: $border-radius;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-family-base);
+}
+
+// Barre de navigation supérieure
+#cal-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; // Permet le passage à la ligne sur petits écrans
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: var(--border-width) solid $cell-border-color;
+
+  > div {
+    margin: var(--spacing-xs); // Espace entre les groupes de boutons/texte
+  }
+}
+
+// Champ affichant la date/période actuelle
+#cal-date-field {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: $primary-color;
+  text-align: center;
+  flex-grow: 1; // Prend l'espace disponible
+  min-width: 180px; // Empêche de devenir trop petit
+}
+
+/* Animation pour le bouton de rafraîchissement */
+button mat-icon:hover {
+  transition: var(--transition-medium);
+}
+
+button:active mat-icon {
+  transform: rotate(180deg);
+}
+
+// Style général des boutons de navigation
+#cal-buttons button {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: none;
+  border-radius: $border-radius;
+  background-color: $primary-color;
+  color: $button-text-color;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  margin: 0 var(--spacing-xs); // Petit espace entre les boutons adjacents
+
+  &:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.97); // Effet de pression
+  }
+
+  // Bouton "Today" avec une couleur distincte
+  &#today {
+    background-color: $secondary-color;
+    &:hover {
+      background-color: var(--accent-dark);
+    }
+  }
+}
+
+// --- Overrides spécifiques pour les vues angular-calendar ---
+
+.cal-time-events {
+  max-height: calc(70vh - 60px) !important;
+  overflow: scroll !important;
+  overflow-x: hidden !important;
+  width: calc(100% + 16px);
+}
+
+// Vue Mois
+.cal-month-view {
+  border: var(--border-width) solid $cell-border-color;
+  border-radius: $border-radius;
+  overflow: hidden; // Pour que le border-radius s'applique correctement aux enfants
+
+  .cal-header { // En-tête des jours (Lun, Mar...)
+    background-color: $header-bg-color;
+    color: $header-text-color;
+    font-weight: 600;
+    border-bottom: var(--border-width) solid $cell-border-color;
+
+    .cal-cell {
+      height: fit-content;
+      min-height: fit-content;
+      padding: var(--spacing-sm) 0;
+      text-align: center;
+    }
+  }
+
+  .cal-days .cal-cell-row { // Lignes de semaine
+    border-bottom: var(--border-width) solid $cell-border-color;
+    &:last-child {
+      border-bottom: none; // Pas de bordure en bas de la dernière ligne
+    }
+  }
+
+  .cal-cell-top { // Zone supérieure de la cellule (numéro)
+    min-height: auto; // Réinitialiser si nécessaire
+    text-align: center; // Centrer le numéro
+    padding-top: var(--spacing-xs); // Espace au-dessus du numéro
+  }
+
+  .cal-day-number { // Le numéro du jour
+    font-size: 1em;
+    font-weight: 500;
+    margin: 0;
+    float: none; // Annuler le flottant par défaut pour centrer
+    display: inline-block; // Permet le centrage via text-align du parent
+    width: 2em; // Donner une largeur fixe
+    line-height: 2em; // Centrer verticalement (approximativement)
+    border-radius: 50%; // Rendre le fond du numéro rond au survol/sélection
+    transition: var(--transition-fast);
+  }
+
+  .cal-cell { // Cellule de jour individuelle
+    min-height: 110px; // Hauteur minimale pour chaque jour
+    transition: var(--transition-fast);
+    border-right: var(--border-width) solid $cell-border-color;
+    &:last-child {
+      border-right: none; // Pas de bordure à droite de la dernière cellule
+    }
+
+    &.cal-day-cell:not(.cal-disabled):not(.cal-selected):hover { // Survol des jours valides non sélectionnés
+      background-color: $hover-bg-color;
+      .cal-day-number {
+        background-color: rgba(var(--primary), 0.2);
+        color: $primary-color;
+      }
+    }
+
+    &.cal-today { // Style pour le jour actuel
+      background-color: $today-highlight-bg;
+      position: relative; // Pour positionner un indicateur si besoin
+
+      .cal-day-number {
+        font-weight: 700;
+        color: $today-highlight-text;
+        background-color: rgba(var(--warning), 0.1);
+      }
+      // Optionnel: petit indicateur visuel pour 'aujourd'hui'
+      &::before {
+        content: '';
+        position: absolute;
+        top: var(--spacing-xs);
+        left: var(--spacing-xs);
+        width: 6px;
+        height: 6px;
+        background-color: $secondary-color;
+        border-radius: 50%;
+      }
+    }
+
+    &.cal-out-month { // Jours hors du mois courant
+      background-color: var(--background);
+      opacity: 0.6;
+      .cal-day-number {
+        color: var(--text-secondary);
+      }
+    }
+
+    &.cal-selected { // Jour sélectionné (si la logique de sélection est implémentée)
+      background-color: rgba(var(--primary), 0.1);
+      .cal-day-number {
+        background-color: $primary-color;
+        color: $button-text-color;
+      }
+    }
+
+    .cal-events { // Zone pour les événements (style basique)
+      margin-top: var(--spacing-xs);
+      text-align: center;
+      // Ajoutez ici des styles pour les indicateurs d'événements si vous en avez
+    }
+  }
+}
+
+// Vue Semaine & Jour (styles basiques, à développer si besoin)
+.cal-week-view,
+.cal-day-view {
+  border: var(--border-width) solid $cell-border-color;
+  border-radius: $border-radius;
+  overflow: hidden;
+
+  .cal-day-headers { // En-têtes des jours/heures
+    background-color: $header-bg-color;
+    color: $header-text-color;
+    border-bottom: var(--border-width) solid $cell-border-color;
+    .cal-header {
+      border-right: var(--border-width) solid $cell-border-color;
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  .cal-hour-segment { // Segment d'heure
+    border-bottom: 1px dotted $cell-border-color; // Ligne pointillée entre les heures
+    border-right: var(--border-width) solid $cell-border-color;
+    transition: var(--transition-fast);
+
+    &:hover:not(.cal-disabled) {
+      background-color: $hover-bg-color;
+    }
+
+    &.cal-today {
+      background-color: $today-highlight-bg;
+    }
+  }
+
+  .cal-event .ng-star-inserted {
+    white-space: break-spaces;
+    z-index: 0;
+  }
+
+  .cal-event-actions .ng-star-inserted {
+    display: none;
+  }
+
+  .cal-day-headers {
+    position: relative;
+    z-index: 100;
+  }
+}
+
+// --- Responsive Design Adjustments ---
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--shadow-sm);
+  }
+
+  #cal-buttons {
+    flex-direction: column; // Empiler les éléments verticalement
+    align-items: stretch; // Étirer les éléments sur la largeur
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+
+    > div {
+      margin: var(--spacing-xs) 0; // Ajuster les marges pour l'empilement vertical
+      width: 100%;
+      display: flex;
+      justify-content: center; // Centrer les boutons dans leur groupe
+    }
+
+    #cal-date-field {
+      order: -1; // Mettre la date en premier
+      margin-bottom: var(--spacing-md); // Plus d'espace en dessous
+      font-size: 1.4em;
+    }
+
+    #cal-date-nav-buttons,
+    #cal-view-nav-buttons {
+      justify-content: space-around; // Mieux espacer les boutons sur mobile
+      flex-wrap: wrap; // Permettre aux boutons de passer à la ligne si nécessaire
+      gap: var(--spacing-xs); // Ajouter un espacement entre les boutons
+    }
+
+    button {
+      padding: var(--spacing-xs) var(--spacing-sm); // Réduire légèrement le padding des boutons
+      font-size: 0.85em;
+      min-width: 70px; // Assurer une largeur minimale pour les boutons
+      margin: var(--spacing-xs) var(--spacing-xs);
+      transition: var(--transition-fast);
+    }
+  }
+
+  // Réduire la hauteur des cellules en vue mois sur mobile
+  .cal-month-view .cal-cell {
+    min-height: 80px;
+  }
+
+  // Réduire la taille de la police des numéros de jour sur mobile
+  .cal-month-view .cal-day-number {
+    font-size: 0.9em;
+    width: 1.8em;
+    line-height: 1.8em;
+  }
+
+  // Ajuster les vues semaine et jour
+  .cal-week-view,
+  .cal-day-view {
+    .cal-hour-segment {
+      height: 30px; // Réduire la hauteur des segments d'heure
+    }
+
+    .cal-time-events {
+      max-height: calc(60vh - 60px) !important; // Réduire la hauteur maximale
+    }
+  }
+}
+
+// Ajustements supplémentaires pour les très petits écrans (mobiles)
+@media (max-width: 480px) {
+  .calendar-container {
+    padding: var(--spacing-xs);
+    margin: 0;
+    border-radius: var(--border-radius-small);
+  }
+
+  #cal-buttons {
+    margin-bottom: var(--spacing-sm);
+
+    #cal-date-field {
+      font-size: 1.2em;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    #cal-date-nav-buttons,
+    #cal-view-nav-buttons {
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+
+    button {
+      padding: var(--spacing-xs) var(--spacing-xs);
+      font-size: 0.8em;
+      min-width: 60px;
+      margin: var(--spacing-xs) var(--spacing-xs);
+    }
+  }
+
+  // Réduire davantage la hauteur des cellules en vue mois
+  .cal-month-view .cal-cell {
+    min-height: 60px;
+  }
+
+  // Réduire davantage la taille de la police des numéros de jour
+  .cal-month-view .cal-day-number {
+    font-size: 0.8em;
+    width: 1.6em;
+    line-height: 1.6em;
+  }
+
+  // Ajuster les vues semaine et jour pour les très petits écrans
+  .cal-week-view,
+  .cal-day-view {
+    .cal-hour-segment {
+      height: 25px; // Réduire davantage la hauteur des segments d'heure
+    }
+
+    .cal-time-events {
+      max-height: calc(50vh - 60px) !important; // Réduire davantage la hauteur maximale
+    }
+
+    .cal-hour-segment .cal-time {
+      font-size: 0.8em; // Réduire la taille de la police pour les heures
+    }
+  }
+}
+
+:host {
+  // La variable sera définie par TypeScript via Renderer2
+  --event-gap-height: 0px; // Valeur par défaut
+}
+
+// Cibler spécifiquement les vues jour et semaine
+mwl-calendar-day-view,
+mwl-calendar-week-view {
+
+  // Conteneur de l'événement auquel la classe `event-after-gap` est ajoutée
+  .cal-event-container.event-after-gap {
+    // Applique la transformation en utilisant la variable CSS
+    // `!important` peut être nécessaire pour surcharger le style 'top' inline
+    transform: translateY(var(--event-gap-height)) !important;
+
+    // Optionnel: Ajouter une transition pour un effet plus doux
+    // transition: transform 0.2s ease-in-out;
+  }
+
+  .cal-all-day-events .cal-event {
+    transform: translateY(calc(0px - var(--event-gap-height))) !important;
+  }
+}
+
+// La règle ci-dessous n'est plus utile avec l'approche de filtrage des heures
+// .cal-hour.ng-star-inserted:has(.no-display) {
+//   display: none;
+// }

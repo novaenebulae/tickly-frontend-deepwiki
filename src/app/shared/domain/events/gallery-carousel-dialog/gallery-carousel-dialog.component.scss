@@ -1,0 +1,103 @@
+.gallery-carousel-container {
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .close-button {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--text-on-primary);
+    display: flex;
+  }
+
+  .carousel-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    .nav-button {
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: var(--text-on-primary);
+      z-index: 5;
+      display: flex;
+      transition: var(--transition-fast);
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+
+      &.prev-button {
+        left: var(--spacing-sm);
+      }
+
+      &.next-button {
+        right: var(--spacing-sm);
+      }
+    }
+
+    .image-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        max-width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+      }
+    }
+  }
+
+  .image-counter {
+    text-align: center;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px; // Body Small size
+    letter-spacing: 0.1px; // From design guidelines
+  }
+
+  .thumbnails-container {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    justify-content: center;
+
+    .thumbnail {
+      flex: 0 0 80px;
+      height: 60px;
+      border-radius: var(--border-radius-small);
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition-fast);
+      box-shadow: var(--shadow-sm);
+
+      &:hover:not(.active) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      &.active {
+        border-color: var(--primary);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}

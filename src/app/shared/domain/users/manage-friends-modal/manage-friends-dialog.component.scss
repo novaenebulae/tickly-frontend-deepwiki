@@ -1,0 +1,423 @@
+.manage-friends-dialog {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .dialog-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem 1.5rem 0.75rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-bottom: var(--border-width) solid var(--border);
+
+    mat-icon {
+      color: var(--primary);
+      font-size: 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .status-chips {
+      margin-left: auto;
+    }
+  }
+
+  .dialog-content {
+    padding: 0;
+    margin: 0;
+    // ✅ Hauteur adaptative au contenu
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .friends-tabs {
+    // ✅ Suppression de la hauteur fixe
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+
+    .mat-mdc-tab-header {
+      border-bottom: var(--border-width) solid var(--border);
+      flex-shrink: 0;
+
+      ::ng-deep .mat-mdc-tab .mdc-tab__content {
+        gap: 1.25rem; // ✅ Augmentation de l'espace entre les icônes et le texte
+      }
+    }
+
+    .mat-mdc-tab-body-wrapper {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .mat-mdc-tab-body-content {
+      overflow-y: auto;
+      padding: 0;
+      // Hauteur fixe correspondant à l'espace disponible dans le dialogue
+    }
+  }
+
+  .tab-content {
+    padding: 0.75rem; // ✅ Réduction du padding
+  }
+
+  // === CARTES COMMUNES ===
+  .friend-card,
+  .request-card,
+  .sent-request-card,
+  .search-result-card {
+    //margin-bottom: 0.5rem; // ✅ Réduction des marges
+    transition: var(--transition-fast);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar-image {
+      max-width: 50px;
+      max-height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
+    h4 {
+      margin: 0 0 0.2rem 0; // ✅ Marges réduites
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 1rem; // ✅ Taille de police réduite
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+  }
+
+  // === SECTION AMIS ===
+  .friends-list {
+    .friend-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem; // ✅ Padding réduit
+
+      .friend-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem; // ✅ Gap réduit
+        flex: 1;
+        min-width: 0;
+
+        .friend-details {
+          min-width: 0;
+          flex: 1;
+
+          .friend-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .friend-email {
+            opacity: 0.8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+
+      .friend-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  // === SECTION DEMANDES REÇUES ===
+  .requests-list {
+    .request-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem; // ✅ Padding réduit
+
+      .request-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 0;
+
+        .request-details {
+          min-width: 0;
+          flex: 1;
+
+          .request-date {
+            font-style: italic;
+            opacity: 0.7;
+            font-size: 0.75rem; // ✅ Taille réduite
+          }
+        }
+      }
+
+      .request-actions {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        flex-shrink: 0;
+
+        button {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          min-width: auto;
+          padding: 0.4rem 0.8rem; // ✅ Padding réduit
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+
+  // === SECTION DEMANDES ENVOYÉES ===
+  .sent-requests-list {
+    .sent-request-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+
+      .sent-request-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex: 1;
+        min-width: 0;
+
+        .sent-request-details {
+          min-width: 0;
+          flex: 1;
+
+          .sent-request-date {
+            font-style: italic;
+            opacity: 0.7;
+            font-size: 0.75rem;
+          }
+        }
+      }
+
+      .sent-request-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+
+        mat-chip {
+          color: var(--text-on-primary);
+          font-weight: 500;
+          font-size: 0.75rem;
+          padding: 0.2rem 0.5rem;
+        }
+
+        button {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          min-width: auto;
+          padding: 0.4rem 0.8rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+
+  // === SECTION AJOUT D'AMI ===
+  .add-friend-card,
+  .search-card {
+    margin-bottom: 0.75rem; // ✅ Marge réduite
+
+    mat-card-header {
+      padding: 0.75rem 0.75rem 0.5rem; // ✅ Padding réduit
+
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem; // ✅ Taille réduite
+        margin: 0;
+
+        mat-icon {
+          color: var(--primary);
+          font-size: 1.2rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+      }
+    }
+
+    mat-card-content {
+      padding: 0 0.75rem 0.75rem; // ✅ Padding réduit
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .form-actions {
+      margin-top: 0.75rem; // ✅ Marge réduite
+      display: flex;
+      justify-content: flex-end;
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+    }
+  }
+
+  // === ÉTATS VIDES ===
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem; // ✅ Padding réduit
+    text-align: center;
+    min-height: 180px; // ✅ Hauteur minimale réduite
+
+    .empty-icon {
+      font-size: 2.5rem; // ✅ Taille d'icône réduite
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--border);
+      margin-bottom: 0.75rem; // ✅ Marge réduite
+    }
+
+    h3 {
+      color: var(--text-secondary);
+      margin: 0 0 0.5rem 0;
+      font-size: 1.1rem; // ✅ Taille réduite
+      font-weight: 500;
+    }
+
+    p {
+      color: var(--text-secondary);
+      opacity: 0.7;
+      max-width: 280px;
+      line-height: 1.3;
+      margin: 0;
+      font-size: 0.9rem; // ✅ Taille réduite
+    }
+  }
+
+  // === ACTIONS DU DIALOGUE ===
+  .dialog-actions {
+    padding: 0.75rem 1.5rem; // ✅ Padding réduit
+    border-top: var(--border-width) solid var(--border);
+    background-color: var(--background);
+    flex-shrink: 0;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .inline-spinner {
+    margin-right: 0.5rem;
+  }
+}
+
+// === RESPONSIVE ===
+@media (max-width: 768px) {
+  .manage-friends-dialog {
+    max-width: 95vw;
+    margin: 0.5rem;
+
+    .dialog-title {
+      padding: 0.5rem 1rem 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .tab-content {
+      padding: 0.5rem;
+    }
+
+    .friend-content,
+    .request-content,
+    .sent-request-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.5rem;
+
+      .friend-info,
+      .request-info,
+      .sent-request-info {
+        width: 100%;
+      }
+
+      .friend-actions,
+      .request-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    .request-actions {
+      flex-direction: row;
+      gap: 0.5rem;
+
+      button {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    .dialog-actions {
+      padding: 0.5rem;
+    }
+
+    .empty-state {
+      padding: 1rem 0.5rem;
+      min-height: 150px;
+
+      .empty-icon {
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .manage-friends-dialog {
+    max-width: 100vw;
+    margin: 0;
+    border-radius: 0;
+
+    .friends-tabs .mat-mdc-tab-body-content {
+      height: calc(100vh - 180px);
+    }
+  }
+}
+

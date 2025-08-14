@@ -1,0 +1,166 @@
+// Chemin vers votre texture SVG
+$footer-texture-svg-path: "url('/public/textures/footer-texture.svg')";
+
+.app-footer {
+  display: flex;
+  align-items: center;
+  background-color: var(--primary-dark);
+  color: rgba(255, 255, 255, 0.7);
+  padding: var(--spacing-lg) 0;
+  position: relative;
+  width: 100%;
+  margin-top: auto; // Pousse le footer vers le bas
+
+  //.footer-texture-bg {
+  //  position: absolute;
+  //  top: 0;
+  //  left: 0;
+  //  width: 100%;
+  //  height: 100%;
+  //  max-height: 500px;
+  //  background-image: $footer-texture-svg-path;
+  //  background-repeat: repeat;
+  //  background-size: 50px 50px;
+  //  opacity: 0.05; // Opacité de la texture pour qu'elle soit subtile
+  //  z-index: 0;
+  //}
+
+  .footer-content {
+    position: relative; // Pour être au-dessus de la texture
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    @media (min-width: 991px) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .footer-section {
+    &--logo-nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-evenly;
+      width: 100%;
+      gap: var(--spacing-lg);
+
+      @media (min-width: 991px) {
+        align-items: flex-start;
+      }
+
+      @media (max-width: 991px) {
+        flex-direction: column-reverse;
+      }
+    }
+
+    &--legal {
+      @media (max-width: 991px) {
+        margin-top: var(--spacing-sm);
+      }
+    }
+  }
+
+  .footer-logo {
+    .logo-img {
+      height: 60px;
+      width: auto;
+      transition: var(--transition-fast);
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+
+@media (max-width: 768px) {
+  .footer-nav {
+    display: none;
+  }
+}
+
+  .footer-nav,
+  .footer-legal-links {
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column; // Liens en colonne sur mobile
+      gap: var(--spacing-sm);
+
+      @media (min-width: 768px) {
+        flex-direction: row; // Liens en ligne sur desktop
+        gap: var(--spacing-lg);
+      }
+    }
+
+    li {
+      a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 14px; // Body Small
+        letter-spacing: 0.1px; // From design guidelines
+        font-weight: 500; // Medium weight
+        transition: var(--transition-fast);
+        text-wrap: nowrap;
+
+        &:hover {
+          color: var(--text-on-primary);
+          text-decoration: underline;
+        }
+
+        // Touch-friendly tap state for mobile
+        @media (max-width: 768px) {
+          padding: var(--spacing-xs) 0;
+          display: inline-block;
+
+          &:active {
+            transform: scale(0.98);
+          }
+        }
+      }
+    }
+  }
+
+  .footer-legal-links {
+    ul {
+     flex-direction: row;
+    }
+
+    li {
+
+    }
+    @media (min-width: 768px) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end; // Aligner à droite sur desktop
+      gap: var(--spacing-sm);
+    }
+  }
+
+  .footer-copyright {
+    font-size: 12px; // Label size
+    letter-spacing: 0.5px; // From design guidelines
+    margin-top: var(--spacing-md); // Espace au-dessus du copyright
+    color: rgba(255, 255, 255, 0.6); // Slightly darker than regular text
+
+    @media (min-width: 768px) {
+      margin-top: 0; // Le gap de la flexbox parente gère l'espacement
+    }
+  }
+
+  // Style pour la classe .container
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,167 @@
+.social-section {
+
+  .loading-container,
+  .error-container,
+  .empty-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    background-color: var(--background);
+    border-radius: var(--border-radius-medium);
+    text-align: center;
+
+    mat-icon {
+      font-size: 48px; // 3rem
+      height: 48px;
+      width: 48px;
+      margin-bottom: var(--spacing-md);
+      opacity: 0.6;
+      color: var(--text-secondary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-sm);
+      font-size: 16px; // Body Default size
+      letter-spacing: 0px; // From design guidelines
+    }
+  }
+
+  .error-container {
+    mat-icon {
+      color: var(--error);
+    }
+  }
+
+  .spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border-left-color: var(--primary);
+    animation: spin 1s ease infinite;
+    margin-bottom: var(--spacing-md);
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .friends-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .friends-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+
+      .friend-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 80px;
+
+        .friend-avatar {
+          width: 70px;
+          height: 70px;
+          border-radius: 50%;
+          margin-bottom: var(--spacing-sm);
+          overflow: hidden;
+          background-color: var(--border);
+          box-shadow: var(--shadow-sm);
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          .default-avatar {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px; // 1.5rem
+            font-weight: 500; // Medium
+            color: var(--text-on-primary);
+            background-color: var(--primary);
+          }
+        }
+
+        .friend-name {
+          font-size: 14px; // Body Small size
+          text-align: center;
+          max-width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          color: var(--text-primary);
+          letter-spacing: 0.1px; // From design guidelines
+        }
+      }
+    }
+
+    .attendance-stats {
+      display: flex;
+      justify-content: center;
+      background-color: var(--background);
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius-medium);
+      min-width: 200px;
+      max-width: 100%;
+      box-shadow: var(--shadow-sm);
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .stat-count {
+          font-size: 24px; // Heading 2 size
+          font-weight: 600; // SemiBold
+          color: var(--primary);
+          letter-spacing: 0px; // From design guidelines
+        }
+
+        .stat-label {
+          font-size: 14px; // Body Small size
+          color: var(--text-secondary);
+          letter-spacing: 0.1px; // From design guidelines
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .social-section {
+    .friends-grid {
+      gap: var(--spacing-md);
+
+      .friend-card {
+        width: 60px;
+
+        .friend-avatar {
+          width: 50px;
+          height: 50px;
+        }
+      }
+    }
+  }
+}

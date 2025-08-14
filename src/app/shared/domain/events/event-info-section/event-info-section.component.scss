@@ -1,0 +1,419 @@
+// src/app/shared/components/event-details/event-info-section/event-info-section.component.scss
+
+.info-section {
+  background-color: var(--background);
+  width: 100%;
+  margin: 0;
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xl);
+    position: relative;
+    letter-spacing: 0px;
+
+    @media (max-width: 768px) {
+      font-size: 20px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: var(--border-radius-small);
+
+      @media (max-width: 768px) {
+        width: 40px;
+        height: 3px;
+        bottom: -8px;
+      }
+    }
+  }
+
+  .info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+    }
+  }
+
+  .info-card {
+    background-color: var(--surface);
+    border-radius: var(--border-radius-medium);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-medium);
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+
+    @media (max-width: 768px) {
+      min-height: auto;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header {
+      padding: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--background);
+      flex-shrink: 0;
+
+      @media (max-width: 768px) {
+        padding: var(--spacing-md);
+      }
+
+      .icon-wrapper {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+
+        @media (max-width: 768px) {
+          width: 40px;
+          height: 40px;
+          margin-right: var(--spacing-sm);
+        }
+
+        mat-icon {
+          font-size: 28px;
+          width: 28px;
+          height: 28px;
+
+          @media (max-width: 768px) {
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+          }
+        }
+      }
+
+      h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: 0px;
+
+        @media (max-width: 768px) {
+          font-size: 18px;
+        }
+      }
+    }
+
+    .card-content {
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+
+      @media (max-width: 768px) {
+        padding: var(--spacing-md);
+      }
+
+      > *:first-child {
+        flex: 1;
+      }
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: var(--spacing-md);
+
+      .action-button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--border-radius-medium);
+        font-weight: 500;
+        transition: var(--transition-fast);
+
+        @media (max-width: 768px) {
+          padding: var(--spacing-xs) var(--spacing-sm);
+          font-size: 14px;
+        }
+
+        &.reservation-button {
+          background-color: var(--accent);
+          color: var(--text-on-accent);
+          border: none;
+          font-weight: 600;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+          }
+
+          mat-icon {
+            order: 2;
+          }
+
+          span {
+            order: 1;
+          }
+        }
+      }
+    }
+
+    // Styles spécifiques pour la carte organisateur
+    &.organizer-card {
+      .icon-wrapper {
+        background-color: rgba(90, 72, 245, 0.1);
+
+        mat-icon {
+          color: var(--primary);
+        }
+      }
+
+      .organizer-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+        .organizer-details {
+          flex: 1;
+
+          .organizer-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+            gap: var(--spacing-md);
+
+            .organizer-name {
+              font-size: 20px;
+              font-weight: 600;
+              margin: 0;
+              color: var(--text-primary);
+              letter-spacing: 0px;
+              flex: 1;
+
+              @media (max-width: 768px) {
+                font-size: 18px;
+              }
+            }
+
+            .organizer-logo {
+              width: 80px;
+              height: 80px;
+              background-size: contain;
+              background-position: center;
+              background-repeat: no-repeat;
+              border-radius: var(--border-radius-medium);
+              flex-shrink: 0;
+              border: 1px solid var(--border);
+
+              @media (max-width: 768px) {
+                width: 60px;
+                height: 60px;
+              }
+            }
+          }
+
+          .organizer-types {
+            margin-bottom: var(--spacing-md);
+
+            mat-chip {
+              background-color: rgba(90, 72, 245, 0.1);
+              color: var(--primary);
+              font-size: 14px;
+              height: 24px;
+              margin-right: var(--spacing-sm);
+              letter-spacing: 0.1px;
+
+              @media (max-width: 768px) {
+                font-size: 12px;
+                height: 20px;
+              }
+            }
+          }
+
+          .organizer-description {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            letter-spacing: 0px;
+
+            @media (max-width: 768px) {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    // Styles spécifiques pour la carte lieu
+    &.location-card {
+      .icon-wrapper {
+        background-color: rgba(41, 182, 246, 0.1);
+
+        mat-icon {
+          color: var(--twilight-blue);
+        }
+      }
+
+      .location-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+        h4 {
+          font-size: 18px;
+          font-weight: 500;
+          margin: 0 0 var(--spacing-sm) 0;
+          color: var(--text-primary);
+          letter-spacing: 0px;
+
+          @media (max-width: 768px) {
+            font-size: 16px;
+          }
+        }
+
+        .areas-container {
+          margin-bottom: var(--spacing-lg);
+
+          @media (max-width: 768px) {
+            margin-bottom: var(--spacing-md);
+          }
+
+          .areas-list {
+            list-style: disc;
+            padding-left: var(--spacing-lg);
+            margin: 0;
+
+            @media (max-width: 768px) {
+              padding-left: var(--spacing-md);
+            }
+
+            li {
+              margin-bottom: var(--spacing-sm);
+              font-size: 16px;
+              color: var(--text-secondary);
+              letter-spacing: 0px;
+
+              @media (max-width: 768px) {
+                font-size: 14px;
+                margin-bottom: var(--spacing-xs);
+              }
+            }
+          }
+        }
+
+        .address-container {
+          .address {
+            line-height: 1.4;
+            font-size: 16px;
+            color: var(--text-secondary);
+            letter-spacing: 0px;
+
+            @media (max-width: 768px) {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+
+    // Styles spécifiques pour la carte prix
+    &.price-card {
+      .icon-wrapper {
+        background-color: rgba(255, 170, 0, 0.1);
+
+        mat-icon {
+          color: var(--accent);
+        }
+      }
+
+      .reservation-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+        .capacity-info {
+          h4 {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--text-primary);
+            letter-spacing: 0px;
+
+            @media (max-width: 768px) {
+              font-size: 16px;
+            }
+          }
+
+          .capacity-display {
+            display: flex;
+            align-items: center;
+            background-color: rgba(90, 72, 245, 0.1);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-medium);
+
+            @media (max-width: 768px) {
+              padding: var(--spacing-sm);
+            }
+
+            mat-icon {
+              color: var(--primary);
+              margin-right: var(--spacing-sm);
+              font-size: 24px;
+              width: 24px;
+              height: 24px;
+
+              @media (max-width: 768px) {
+                font-size: 20px;
+                width: 20px;
+                height: 20px;
+              }
+            }
+
+            .capacity-number {
+              font-size: 24px;
+              font-weight: 700;
+              color: var(--primary);
+              margin-right: var(--spacing-sm);
+              letter-spacing: 0px;
+
+              @media (max-width: 768px) {
+                font-size: 20px;
+              }
+            }
+
+            .capacity-text {
+              font-size: 16px;
+              color: var(--text-secondary);
+              letter-spacing: 0px;
+
+              @media (max-width: 768px) {
+                font-size: 14px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

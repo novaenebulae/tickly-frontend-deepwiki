@@ -1,0 +1,287 @@
+<div class="structure-edit-container">
+  <!-- En-tête avec breadcrumb et actions -->
+  <div class="header-section">
+    <mat-card class="header-card">
+      <mat-card-content>
+        <div class="header-content">
+          <div class="breadcrumb-section">
+            <button mat-icon-button (click)="goBack()" class="back-button">
+              <mat-icon>arrow_back</mat-icon>
+            </button>
+            <div class="breadcrumb">
+              <span class="breadcrumb-item">Administration</span>
+              <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+              <span class="breadcrumb-item">Structure</span>
+              <mat-icon class="breadcrumb-separator">chevron_right</mat-icon>
+              <span class="breadcrumb-item current">Édition</span>
+            </div>
+          </div>
+
+          <div class="header-info">
+            <h1 class="page-title">
+              <mat-icon class="title-icon">business</mat-icon>
+              Modifier les informations de la structure
+            </h1>
+            <p class="page-subtitle">
+              Gérez les informations générales, l'adresse et la présence en ligne de votre structure
+            </p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Indicateur de chargement global -->
+  <div *ngIf="isLoading()" class="loading-section">
+    <mat-card class="loading-card">
+      <mat-card-content class="loading-content">
+        <mat-progress-spinner mode="indeterminate" diameter="40" color="primary"></mat-progress-spinner>
+        <p>Chargement des informations de la structure...</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorLoading() && !isLoading()" class="error-section">
+    <mat-card class="error-card">
+      <mat-card-content class="error-content">
+        <mat-icon class="error-icon">error</mat-icon>
+        <h3>Erreur de chargement</h3>
+        <p>{{ errorLoading() }}</p>
+        <button mat-raised-button color="primary" (click)="loadInitialData()">
+          <mat-icon>refresh</mat-icon>
+          Réessayer
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="!isLoading() && currentStructure() && !errorLoading()" class="content-section">
+
+    <!-- Formulaire principal dans une seule carte -->
+    <mat-card class="main-form-card">
+      <form [formGroup]="structureForm" (ngSubmit)="onSave()">
+
+        <!-- Section A: Informations générales -->
+        <div class="form-section general-info-section">
+          <div class="section-header">
+            <mat-icon class="section-icon">info</mat-icon>
+            <div class="section-title-group">
+              <h3 class="section-title">Informations générales</h3>
+              <p class="section-subtitle">Nom, types et description de votre structure</p>
+            </div>
+          </div>
+
+          <div class="section-content">
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Nom de la structure *</mat-label>
+                <input matInput formControlName="name" placeholder="Nom de votre structure">
+                <mat-icon matSuffix>business</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('name') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Types de structure *</mat-label>
+                <mat-select formControlName="typeIds" multiple >
+                  <mat-option
+                    *ngFor="let type of structureTypes()"
+                    [value]="type.id">
+                    {{ type.name }}
+                  </mat-option>
+                </mat-select>
+                <mat-hint>Vous pouvez sélectionner plusieurs types</mat-hint>
+                <mat-error>{{ getFieldErrorMessage('typeIds') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Description</mat-label>
+                <textarea
+                  matInput
+                  formControlName="description"
+                  rows="4"
+                  placeholder="Décrivez votre structure, ses activités..."
+                  >
+                </textarea>
+                <mat-hint>Maximum 1000 caractères</mat-hint>
+                <mat-error>{{ getFieldErrorMessage('description') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Adresse -->
+        <div class="form-section address-section" formGroupName="address">
+          <div class="section-header">
+            <mat-icon class="section-icon">location_on</mat-icon>
+            <div class="section-title-group">
+              <h3 class="section-title">Adresse</h3>
+              <p class="section-subtitle">Localisation physique de votre structure</p>
+            </div>
+          </div>
+
+          <div class="section-content">
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>Pays</mat-label>
+                <input matInput formControlName="country" placeholder="France" >
+                <mat-icon matSuffix>public</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('address.country') }}</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>Ville</mat-label>
+                <input matInput formControlName="city" placeholder="Paris" >
+                <mat-icon matSuffix>location_city</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('address.city') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>Numéro et rue</mat-label>
+                <input matInput formControlName="street" placeholder="123 Rue de la République" >
+                <mat-icon matSuffix>home</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('address.street') }}</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="quarter-width">
+                <mat-label>Code postal</mat-label>
+                <input matInput formControlName="zipCode" placeholder="75001" >
+                <mat-error>{{ getFieldErrorMessage('address.zipCode') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Contact -->
+        <div class="form-section contact-section">
+          <div class="section-header">
+            <mat-icon class="section-icon">contact_phone</mat-icon>
+            <div class="section-title-group">
+              <h3 class="section-title">Informations de contact</h3>
+              <p class="section-subtitle">Moyens de contact avec votre structure</p>
+            </div>
+          </div>
+
+          <div class="section-content">
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>Téléphone</mat-label>
+                <input matInput formControlName="phone" placeholder="+33 1 23 45 67 89" >
+                <mat-icon matSuffix>phone</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('phone') }}</mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>E-mail</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="contact@structure.com" >
+                <mat-icon matSuffix>email</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('email') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Site web</mat-label>
+                <input matInput formControlName="websiteUrl" placeholder="https://www.structure.com" >
+                <mat-icon matSuffix>language</mat-icon>
+                <mat-error>{{ getFieldErrorMessage('websiteUrl') }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- URLs sociales dynamiques -->
+            <div class="social-urls-section">
+              <div class="social-urls-header">
+                <h4>Réseaux sociaux</h4>
+                <button type="button" mat-icon-button color="primary" (click)="addSocialUrl()" matTooltip="Ajouter un réseau social" [disabled]="isReadonly()">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+
+              <div formArrayName="socialsUrl" class="social-urls-list">
+                <div *ngFor="let socialControl of socialsUrlArray.controls; let i = index" class="social-url-row">
+                  <mat-form-field appearance="outline" class="social-url-field">
+                    <mat-label>Réseau social {{ i + 1 }}</mat-label>
+                    <input matInput [formControlName]="i" placeholder="https://www.facebook.com/votre-page" >
+                    <mat-icon matSuffix>share</mat-icon>
+                  </mat-form-field>
+                  <button type="button" mat-icon-button color="warn" (click)="removeSocialUrl(i)" matTooltip="Supprimer" [disabled]="isReadonly()">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons de sauvegarde intégrés dans le formulaire -->
+        <div class="form-actions-section" [hidden]="isReadonly()">
+          <div class="actions-content">
+            <div class="actions-info">
+              <mat-icon class="info-icon">save</mat-icon>
+              <div>
+                <h4>Sauvegarder les informations</h4>
+                <p>Les modifications des informations de base seront appliquées immédiatement.</p>
+              </div>
+            </div>
+            <div class="actions-buttons">
+              <button type="button" mat-button (click)="onCancel()" [disabled]="isSaving()">
+                Annuler
+              </button>
+              <button type="submit" mat-raised-button color="primary" [disabled]="structureForm.invalid || isSaving() || isReadonly()">
+                <mat-progress-spinner *ngIf="isSaving()" diameter="20" color="primary"></mat-progress-spinner>
+                <mat-icon *ngIf="!isSaving()">save</mat-icon>
+                {{ isSaving() ? 'Sauvegarde...' : 'Sauvegarder' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section de suppression de structure (uniquement pour STRUCTURE_ADMINISTRATOR) -->
+        <div class="delete-section" *ngIf="isStructureAdmin()">
+          <mat-divider></mat-divider>
+
+          <div class="delete-content">
+            <div class="delete-info">
+              <mat-icon class="delete-icon">delete_forever</mat-icon>
+              <div>
+                <h4>Supprimer la structure</h4>
+                <p>Cette action est irréversible et supprimera définitivement la structure et toutes ses données associées.</p>
+
+                <!-- Avertissement pour les événements publiés -->
+                <div class="warning-box" *ngIf="hasPublishedEvents()">
+                  <mat-icon class="warning-icon">warning</mat-icon>
+                  <p>
+                    <strong>Impossible de supprimer la structure</strong><br>
+                    Cette structure contient des événements publiés. Vous devez d'abord annuler tous les événements publiés avant de pouvoir supprimer la structure.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="delete-button">
+              <button
+                type="button"
+                mat-raised-button
+                color="warn"
+                (click)="onDeleteStructure()"
+                [disabled]="isDeleting() || hasPublishedEvents() || isCheckingEvents()">
+                <mat-progress-spinner *ngIf="isDeleting()" diameter="20" color="warn"></mat-progress-spinner>
+                <mat-icon *ngIf="!isDeleting()">delete</mat-icon>
+                {{ isDeleting() ? 'Suppression...' : 'Supprimer la structure' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </mat-card>
+
+  </div>
+</div>

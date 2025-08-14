@@ -1,0 +1,232 @@
+// Using theme variables instead of local variables
+
+// Card Layout
+.structure-card {
+  background: var(--surface);
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-medium);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+
+    .structure-cover {
+      filter: brightness(1.05);
+    }
+  }
+
+  &.is-new {
+    &::after {
+      content: 'Nouveau';
+      position: absolute;
+      top: var(--spacing-md);
+      right: var(--spacing-md);
+      background: var(--accent);
+      color: var(--text-on-accent);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      font-size: 12px; // Label size
+      font-weight: 600; // SemiBold
+      border-radius: var(--border-radius-large);
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+    }
+  }
+}
+
+// Card Header
+.card-header {
+  position: relative;
+}
+
+.cover-container {
+  position: relative;
+}
+
+.structure-cover {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  transition: var(--transition-medium);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    z-index: 1;
+  }
+}
+
+// Card Content
+.card-content {
+  padding: var(--spacing-lg);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.structure-info {
+  flex-grow: 1;
+}
+
+.content-header {
+  display: flex;
+  margin-bottom: var(--spacing-lg);
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.structure-title {
+  flex: 1;
+  padding-right: var(--spacing-md);
+
+  h3 {
+    font-size: 20px; // Heading 3 size
+    font-weight: 600; // SemiBold
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+    margin-top: 0;
+    letter-spacing: 0px; // From design guidelines
+  }
+}
+
+.structure-types {
+  margin-bottom: var(--spacing-sm);
+
+  .type-chip {
+    font-size: 12px; // Label size
+    height: 24px;
+    margin-right: var(--spacing-xs);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 0.5px; // From design guidelines
+  }
+}
+
+.structure-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-medium);
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+// Actions
+.card-actions {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: var(--border-width) solid var(--border);
+  gap: var(--spacing-sm);
+
+  .action-btn {
+    flex: 1;
+    width: 0; // Pour forcer une largeur égale
+
+    mat-icon {
+      margin-right: var(--spacing-xs);
+      font-size: 16px;
+      height: 16px;
+      width: 16px;
+    }
+  }
+
+  .details-btn, .events-btn {
+    min-width: 0;
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
+    font-size: 14px; // Button size
+    font-weight: 500; // Medium
+    letter-spacing: 0.25px; // From design guidelines
+  }
+
+  .events-btn {
+    background-color: rgba(255, 170, 0, 0.1); // var(--accent) with 10% opacity
+    color: var(--accent);
+    border-color: var(--accent);
+
+    &:hover {
+      background-color: rgba(255, 170, 0, 0.2); // var(--accent) with 20% opacity
+    }
+  }
+}
+
+// Bouton de favoris en haut à droite
+.favorite-btn-container {
+  position: absolute;
+  top: 0;
+  right: var(--spacing-sm);
+  z-index: 10;
+  align-items: center;
+
+  .favorite-btn {
+    mat-icon {
+      transition: var(--transition-fast);
+      color: var(--accent);
+      font-size: 32px; // 2rem
+      height: 32px;
+      width: 32px;
+      overflow: visible;
+    }
+
+    &:hover mat-icon {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.structure-address {
+  color: var(--text-secondary);
+  font-size: 14px; // Body Small size
+  letter-spacing: 0.1px; // From design guidelines
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .card-content {
+    padding: var(--spacing-md);
+  }
+
+  .content-header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .structure-title h3 {
+    font-size: 18px; // Slightly smaller heading for mobile
+  }
+
+  .structure-logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .structure-cover {
+    height: 140px; // Slightly smaller cover for very small screens
+  }
+
+  .card-actions {
+    gap: var(--spacing-xs);
+  }
+}

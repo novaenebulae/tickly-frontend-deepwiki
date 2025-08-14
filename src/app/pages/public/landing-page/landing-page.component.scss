@@ -1,0 +1,554 @@
+// Mixin pour les titres de section - Style simplifié sans gradient
+@mixin section-title-style {
+  font-size: 32px; // Heading 1 from design guidelines
+  font-weight: 700; // Bold
+  margin-top: var(--spacing-lg); // Equal spacing above
+  margin-bottom: var(--spacing-lg); // Equal spacing below
+  text-align: center;
+  position: relative; // Pour les effets de soulignement animés
+  letter-spacing: -0.25px; // From design guidelines
+  color: var(--primary); // Utilisation de la couleur primaire du thème
+
+  // Ligne décorative sous le titre
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    transition: width 0.5s ease;
+    border-radius: 2px;
+    animation: line-expand 1s ease-out forwards 0.5s;
+  }
+}
+
+@mixin section-subtitle-style {
+  font-size: 18px; // Body (Large) from design guidelines
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl); // Consistent bottom spacing before content
+  text-align: center;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Styles globaux pour la page d'accueil
+:host {
+  display: block; // Permet d'appliquer des styles au composant hôte
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  box-sizing: border-box;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-padding {
+  padding: var(--spacing-xxl) 0 0;
+  position: relative; // Pour les textures en arrière-plan
+}
+
+.section-title {
+  @include section-title-style;
+}
+
+.section-subtitle {
+  @include section-subtitle-style;
+}
+
+
+// --- Section Héros ---
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 60vh; // Increased height for better mobile experience
+  min-height: 500px;
+  //max-height: 700px;
+  overflow: hidden;
+  // background-image: $hero-texture-path; // Si une texture de fond est souhaitée en plus des images
+  // background-repeat: repeat;
+  // background-size: 60px;
+  // background-blend-mode: overlay; // Pour mélanger la texture avec l'image
+
+  @media (max-width: 768px) {
+    height: 70vh; // Even taller on mobile for better content display
+  }
+
+  .hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0;
+    transition: var(--transition-medium);
+    transform: scale(1.05); // Zoom initial léger
+    overflow: hidden;
+
+    &.active {
+      opacity: 1;
+      transform: scale(1); // Retour à l'échelle normale
+      z-index: 1;
+    }
+
+    &__overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4); // Simplified overlay with consistent opacity
+      z-index: 1;
+    }
+
+    &__content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      color: var(--text-on-primary);
+      padding: var(--spacing-md);
+      animation: fadeInContent 1.5s ease-out forwards; // Animation d'entrée du contenu
+    }
+
+    &__image {
+      object-fit: cover;
+      object-position: center;
+      z-index: -1;
+    }
+
+    &__title {
+      font-size: 48px; // Display size from design guidelines
+      font-weight: 700; // Bold
+      margin-bottom: var(--spacing-md);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      animation: slideInFromBottom 1s 0.2s ease-out forwards;
+      opacity: 0;
+      letter-spacing: -0.5px; // From design guidelines
+
+      @media (max-width: 768px) {
+        font-size: 36px; // Mobile display size from design guidelines
+      }
+    }
+
+    &__subtitle {
+      font-size: 18px; // Body (Large) from design guidelines
+      margin-bottom: var(--spacing-lg);
+      max-width: 700px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      animation: slideInFromBottom 1s 0.4s ease-out forwards;
+      opacity: 0;
+
+      @media (max-width: 768px) {
+        font-size: 17px; // Mobile body large from design guidelines
+      }
+    }
+
+    &__cta {
+      padding: var(--spacing-sm) var(--spacing-lg);
+      font-size: 14px; // Button text size from design guidelines
+      font-weight: 500; // Medium weight for buttons
+      border-radius: var(--border-radius-medium);
+      animation: popIn 0.8s 0.6s ease-out forwards;
+      opacity: 0;
+      transform: scale(0.8);
+      letter-spacing: 0.25px; // From design guidelines
+
+      mat-icon {
+        margin-left: var(--spacing-xs);
+      }
+
+      &:hover {
+        transform: scale(1.05) !important; // Pour surcharger le scale de l'animation
+      }
+    }
+  }
+
+  .hero-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3; // Au-dessus des slides et de l'overlay
+    background-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-on-primary);
+    transition: var(--transition-fast);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    &--prev {
+      left: var(--spacing-md);
+    }
+
+    &--next {
+      right: var(--spacing-md);
+    }
+
+    mat-icon {
+      font-size: 36px;
+      height: 36px;
+      width: 36px;
+    }
+  }
+
+  .hero-indicators {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: var(--spacing-xs);
+
+    .hero-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-fast);
+
+      &.active {
+        background-color: var(--text-on-primary);
+      }
+
+      &:hover:not(.active) {
+        background-color: rgba(255, 255, 255, 0.7);
+      }
+    }
+  }
+}
+
+// --- Section "Nos Derniers Événements" ---
+.latest-events-section {
+  width: 100%;
+  position: relative;
+  margin-bottom: var(--spacing-xxl);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 0;
+    opacity: 0.3; // Reduced opacity for better blending
+
+  }
+
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+  .section-subtitle {
+    margin-bottom: var(--spacing-xxl);
+  }
+  }
+}
+
+
+// --- Section "Découverte" ---
+.discovery-section {
+  //background-image: url('/public/backgrounds/background.svg');
+  //background-color: var(--background); // Fond légèrement différent
+
+  .section-title {
+    // Removed additional padding to maintain consistent spacing
+  }
+
+  .discovery-texture-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0; // Added opacity for better blending
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+  }
+
+  .discovery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+
+    @media (max-width: 768px) {
+    padding-top: var(--spacing-md);
+      grid-template-columns: 1fr; // Une colonne sur mobile
+      gap: var(--spacing-md); // Reduced gap on mobile
+    }
+  }
+
+  .discovery-card {
+    background-color: var(--surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-medium);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: var(--transition-medium);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: var(--border-width) solid var(--border);
+
+    // Touch-friendly tap state for mobile
+    @media (max-width: 768px) {
+      padding: var(--spacing-xl); // Larger padding for touch targets
+
+      &:active {
+        transform: scale(0.98); // Subtle feedback on tap
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    &__icon-wrapper {
+      background-color: rgba(255, 170, 0, 0.1); // Accent color with opacity
+      color: var(--accent);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-md);
+      transition: var(--transition-fast);
+
+      mat-icon {
+        font-size: 36px;
+        height: 36px;
+        width: 36px;
+      }
+    }
+
+    &:hover &__icon-wrapper {
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+    }
+
+
+    &__title {
+      font-size: 20px; // Heading 3 from design guidelines
+      font-weight: 600; // SemiBold
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-xs);
+      letter-spacing: 0px; // From design guidelines
+    }
+
+    &__description {
+      font-size: 16px; // Body (Default) from design guidelines
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--spacing-lg);
+      flex-grow: 1; // Pour que le bouton soit aligné en bas si les descriptions varient
+    }
+
+    &__cta {
+      margin-top: auto; // Pousse le bouton vers le bas
+      width: auto; // Réduit la largeur du bouton
+      max-width: 80%; // Limite la largeur maximale
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 500; // Medium weight for buttons
+      letter-spacing: 0.25px; // From design guidelines
+      position: relative;
+
+      // Utilisation de la couleur primaire du thème
+      background-color: var(--primary);
+      color: var(--text-on-primary) !important;
+      border: none !important;
+
+      // Animation au survol
+      &:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+        background-color: var(--primary-dark) !important;
+      }
+
+      mat-icon {
+        margin-left: var(--spacing-xs);
+        transition: transform 0.3s ease;
+      }
+
+      &:hover mat-icon {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+// --- Section "Appel à l'Action Création de Compte" ---
+.cta-section {
+  background-color: var(--primary); // Fond sombre
+  color: var(--text-on-primary);
+  padding-bottom: var(--spacing-xxl);
+
+  .cta-texture-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.2; // Adjusted for better visibility on primary background
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    color: var(--text-on-primary); // Titre clair sur fond sombre
+  }
+
+  .section-subtitle {
+    color: rgba(255, 255, 255, 0.85); // Sous-titre un peu moins clair
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto var(--spacing-lg);
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--spacing-lg);
+      max-width: none;
+    }
+  }
+
+  .cta-button {
+    padding: var(--spacing-md) var(--spacing-lg); // Larger padding for better touch targets
+    font-size: 14px; // Button text size from design guidelines
+    font-weight: 500; // Medium weight for buttons
+    border-radius: var(--border-radius-medium);
+    min-width: 280px; // Largeur minimale pour les boutons
+    letter-spacing: 0.25px; // From design guidelines
+    width: 100%; // Full width on mobile
+
+    @media (min-width: 768px) {
+      width: auto; // Auto width on desktop
+    }
+
+    mat-icon {
+      margin-right: var(--spacing-xs);
+    }
+
+    &--secondary {
+      // Pour le bouton mat-stroked-button
+      color: var(--text-on-primary) !important; // !important pour surcharger les styles Material par défaut
+      border-color: rgba(255, 255, 255, 0.7) !important;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border-color: var(--text-on-primary) !important;
+      }
+    }
+  }
+}
+
+// --- Animations complexes ---
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Animation keyframes
+// Note: gradient-shift animation removed as it's no longer needed
+
+@keyframes line-expand {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 80px;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Shimmer animation removed as it's no longer needed
